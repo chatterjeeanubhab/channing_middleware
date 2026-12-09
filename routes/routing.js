@@ -1,5 +1,6 @@
 const express = require("express");
 const router = express.Router();
+//localhost: 3000 / home /? a = { param_a } &b={param_b}
 router.get("/home", (req, res, next) => {
   if (req.query.a !== undefined && req.query.a === req.query.b) {
     res.json({ message: "Hey welcome to home page" });
