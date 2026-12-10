@@ -34,10 +34,19 @@ mongoose
 
 router.get("/getAllUser", async (req, res, next) => {
   const data = await user.find();
-  res.json({ msg: data });
+  if (data.length >= 1) {
+    res.json({ msg: data });
+  } else {
+    res.json({ msg: "No User present" });
+  }
 });
 router.get("/user/:id", async (req, res, next) => {
   const userid = req.params.id;
+  if (!mongoose.isValidObjectId(userid)) {
+    const err = new Error("Invalid user ID");
+    err.status = 400;
+    next(err);
+  }
   const data = await user.findById(userid);
   res.json({ msg: data });
 });
@@ -53,7 +62,22 @@ router.post("/AddUser", async (req, res, next) => {
     lastName: body.lastName,
     email: body.email,
   });
-  console.log(result);
   res.status(201).json({ msg: "success" });
+});
+
+router.delete("/delete/:id", async (req, res, next) => {
+  const userid = req.params.id;
+  if (!mongoose.Types.ObjectId.isValid(userid)) {
+    const err = new Error("Invalid user ID");
+    err.status = 400;
+    return next(err);
+  }
+  const data = await user.findByIdAndDelete(userid);
+  if (!data) {
+    const err = new Error("Invalid user ID");
+    err.status = 404;
+    return next(err);
+  }
+  res.json({ msg: "User deleted" });
 });
 module.exports = router;
