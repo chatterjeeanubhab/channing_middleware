@@ -5,7 +5,7 @@ const mongoose = require("mongoose");
 
 //mongo url
 
-const url = "Enter_database_url";
+const url = "ENTER_DATABASE_URL";
 
 //define schema
 const userSchema = new mongoose.Schema({
@@ -32,17 +32,16 @@ mongoose
   .then(() => console.log("mongo connected"))
   .catch((err) => console.log("Mongo error", err));
 
-//localhost: 3000 / home /? a = { param_a } &b={param_b}
-router.get("/home", (req, res, next) => {
-  if (req.query.a !== undefined && req.query.a === req.query.b) {
-    res.json({ message: "Hey welcome to home page" });
-  } else {
-    const err = new Error("Invalid params");
-    err.status = 404;
-    next(err);
-  }
+router.get("/getAllUser", async (req, res, next) => {
+  const data = await user.find();
+  res.json({ msg: data });
 });
-router.post("/postData", async (req, res, next) => {
+router.get("/user/:id", async (req, res, next) => {
+  const userid = req.params.id;
+  const data = await user.findById(userid);
+  res.json({ msg: data });
+});
+router.post("/AddUser", async (req, res, next) => {
   const body = req.body;
   if (!body || !body.firstName || !body.lastName || !body.email) {
     err = new Error("All field required");
