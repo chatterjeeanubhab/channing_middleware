@@ -8,6 +8,7 @@ let logger = (err, req, res, next) => {
       }
     });
     if (err.status) {
+      console.log("error status is:" + err.status);
       res.status(err.status);
     } else {
       res.status(500);
